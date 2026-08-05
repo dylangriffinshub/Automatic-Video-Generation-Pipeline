@@ -17,6 +17,20 @@ def createVideo():
 
     startTime = time.time()
 
+    # B-roll mode: raw clips -> Gemini Vision -> Claude narration, then render.
+    if (len(sys.argv) == 3 and sys.argv[1] == "--broll"):
+        from vision_script import build_script_from_broll
+        broll_folder = sys.argv[2]
+        print(f"Analyzing B-roll in {broll_folder} with Gemini Vision + Claude...")
+        narration = build_script_from_broll(broll_folder)
+        scriptPath = join(outputDir, "broll_narration.txt")
+        with open(scriptPath, "w") as f:
+            f.write(narration)
+        print(f"B-roll narration written to {scriptPath}")
+        print("Render step: feed the narration into the assembler the same way the "
+              "Reddit script is rendered (voiceover + captions + assembly).")
+        return
+
     # Get script from reddit
     # If a post id is listed, use that. Otherwise query top posts
     if (len(sys.argv) == 2):

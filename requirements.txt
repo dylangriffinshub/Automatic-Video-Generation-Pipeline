@@ -6,3 +6,8 @@ openai
 praw==7.8.1
 selenium==4.6.0
 python-dotenv
+opencv-python
+google-generativeai
+anthropic
+google-api-python-client
+requests

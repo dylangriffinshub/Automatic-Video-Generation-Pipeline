@@ -52,3 +52,35 @@ pip install -r requirements.txt
 ```bash
  python main.py
 ```
+
+## B-roll / travel-video mode (Gemini Vision + Claude)
+
+The pipeline can also turn a folder of raw B-roll clips into a narration
+script, using the same render path as the Reddit flow:
+
+1. `vision_script.py` samples frames from each clip (one every 3 seconds),
+   sends them to **Gemini Vision** in chronological order for a scene summary,
+   then prompts **Claude API** to write a numbered travel narration.
+2. The narration is saved to `OutputDirectory/broll_narration.txt`.
+3. Feed that narration into the assembler (voiceover + Whisper captions +
+   MoviePy) exactly like the Reddit script.
+
+Run it with:
+
+```bash
+python main.py --broll /path/to/broll/folder
+```
+
+Environment variables: `GEMINI_API_KEY`, `ANTHROPIC_API_KEY` (and the
+existing `XI_API_KEY` for voiceover, `YOUTUBE_TOKEN` / `IG_USER_ID` +
+`IG_TOKEN` for `autopost.py`).
+
+## Auto-posting
+
+`autopost.py` uploads a finished video to YouTube (Data API v3) and Instagram
+( Graph API reels). Both functions are optional and raise if credentials are
+missing, so the build step stays decoupled from publishing.
+
+```bash
+python autopost.py finished_video.mp4
+```
